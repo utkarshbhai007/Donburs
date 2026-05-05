@@ -35,16 +35,29 @@
             <span class="font-black text-2xl tracking-tighter italic">DONBURS</span>
             <span class="hidden md:block mono text-[9px] border border-white/20 px-2 py-1 opacity-50 uppercase tracking-widest">AHD_UNDERGROUND_V2.0</span>
         </div>
-        <div class="hidden lg:flex gap-12 mono text-[11px] uppercase tracking-[0.3em] font-bold">
+        <div class="hidden lg:flex gap-12 mono text-[11px] uppercase tracking-[0.3em] font-bold" id="desktop-menu">
             <a href="#mission" class="hover:text-zinc-500 transition underline-offset-4 hover:underline">Mission</a>
             <a href="#units" class="hover:text-zinc-500 transition underline-offset-4 hover:underline">Units</a>
             <a href="#uniform" class="hover:text-zinc-500 transition underline-offset-4 hover:underline">Uniform</a>
             <a href="#partners" class="hover:text-zinc-500 transition underline-offset-4 hover:underline">Network</a>
         </div>
-        <div class="flex gap-4">
+        <div class="lg:hidden flex items-center gap-4">
+            <button id="menu-toggle" class="mono text-[11px] uppercase tracking-[0.3em] font-bold hover:text-zinc-500 transition">Menu</button>
+            <a href="#access" class="bg-white text-black px-4 py-2 text-[10px] font-black uppercase hover:bg-zinc-300 transition">Get Code</a>
+        </div>
+        <div class="hidden lg:flex gap-4">
             <a href="#access" class="bg-white text-black px-8 py-3 text-[11px] font-black uppercase hover:bg-zinc-300 transition">Get Code</a>
         </div>
     </nav>
+
+    <!-- MOBILE MENU -->
+    <div id="mobile-menu" class="fixed top-0 left-0 w-full h-screen bg-black/95 backdrop-blur-lg z-40 flex flex-col justify-center items-center gap-8 lg:hidden opacity-0 pointer-events-none transition-all duration-300">
+        <a href="#mission" class="mono text-xl uppercase tracking-[0.3em] font-bold hover:text-zinc-500 transition" onclick="closeMenu()">Mission</a>
+        <a href="#units" class="mono text-xl uppercase tracking-[0.3em] font-bold hover:text-zinc-500 transition" onclick="closeMenu()">Units</a>
+        <a href="#uniform" class="mono text-xl uppercase tracking-[0.3em] font-bold hover:text-zinc-500 transition" onclick="closeMenu()">Uniform</a>
+        <a href="#partners" class="mono text-xl uppercase tracking-[0.3em] font-bold hover:text-zinc-500 transition" onclick="closeMenu()">Network</a>
+        <button id="close-menu" class="absolute top-6 right-6 mono text-[11px] uppercase tracking-[0.3em] font-bold hover:text-zinc-500 transition">Close</button>
+    </div>
 
     <!-- HERO -->
     <section class="relative h-screen flex flex-col justify-center items-center text-center px-4 overflow-hidden">
@@ -86,7 +99,7 @@
                 <div class="aspect-[4/5] bg-zinc-900 border border-white/10 grayscale overflow-hidden">
                     <img src="https://images.unsplash.com/photo-1542128962-9d50ad7bf714?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover opacity-60">
                 </div>
-                <div class="absolute -bottom-10 -right-10 hidden md:block w-64 p-8 glass">
+                <div class="absolute -bottom-10 -right-10 md:-bottom-10 md:-right-10 w-48 md:w-64 p-4 md:p-8 glass">
                     <p class="mono text-[10px] uppercase leading-relaxed">"A room that reacts to you. A sound that you can touch. This is the Sensory Room."</p>
                 </div>
             </div>
@@ -100,11 +113,11 @@
             
             <div class="grid md:grid-cols-2 gap-2">
                 <!-- UNIT 01 -->
-                <div class="border-4 border-black p-12 flex flex-col justify-between aspect-square md:aspect-auto h-[600px] relative group overflow-hidden">
+                <div class="border-4 border-black p-6 md:p-12 flex flex-col justify-between aspect-square md:aspect-auto min-h-[400px] md:h-[600px] relative group overflow-hidden">
                     <div>
                         <span class="mono font-bold border-2 border-black px-4 py-1 text-xs">UNIT 01 / ARCHIVE</span>
-                        <h4 class="text-7xl font-black mt-8">DEBUT.</h4>
-                        <p class="mt-6 font-bold text-xl leading-tight">THE INAUGURAL PULSE IN THE HEART OF THE INDUSTRIAL DISTRICT. SOLD OUT IN 48 HOURS.</p>
+                        <h4 class="text-4xl md:text-7xl font-black mt-4 md:mt-8">DEBUT.</h4>
+                        <p class="mt-4 md:mt-6 font-bold text-lg md:text-xl leading-tight">THE INAUGURAL PULSE IN THE HEART OF THE INDUSTRIAL DISTRICT. SOLD OUT IN 48 HOURS.</p>
                     </div>
                     <div class="mono text-xs opacity-50 group-hover:opacity-100 transition-opacity uppercase font-bold">
                         DJs: [REDACTED] / THE ARCHITECT / VOID_SYSTEM<br>
@@ -114,19 +127,19 @@
                 </div>
 
                 <!-- UNIT 02 -->
-                <div class="bg-black text-white p-12 flex flex-col justify-between h-[600px] relative">
+                <div class="bg-black text-white p-6 md:p-12 flex flex-col justify-between min-h-[400px] md:h-[600px] relative">
                     <div>
                         <span class="mono font-bold border-2 border-white px-4 py-1 text-xs text-white">UNIT 02 / LIVE</span>
-                        <h4 class="text-7xl font-black mt-8 italic text-outline hover:text-white transition-all">PULSE.</h4>
-                        <p class="mt-6 font-medium text-xl opacity-80 leading-tight uppercase">Coordinates: Ahmedabad Warehouse District. Date: [TO BE ANNOUNCED]. Access codes are mandatory for entry.</p>
+                        <h4 class="text-4xl md:text-7xl font-black mt-4 md:mt-8 italic text-outline hover:text-white transition-all">PULSE.</h4>
+                        <p class="mt-4 md:mt-6 font-medium text-lg md:text-xl opacity-80 leading-tight uppercase">Coordinates: Ahmedabad Warehouse District. Date: [TO BE ANNOUNCED]. Access codes are mandatory for entry.</p>
                     </div>
-                    <div class="space-y-6">
+                    <div class="space-y-4 md:space-y-6">
                         <div class="mono text-[10px] space-y-1">
                             <div class="flex justify-between"><span>CAPACITY</span><span>600 UNITS</span></div>
                             <div class="w-full h-1 bg-zinc-800"><div class="h-full bg-white w-3/4"></div></div>
                             <div class="text-right">75% SECURED</div>
                         </div>
-                        <a href="#access" class="block w-full bg-white text-black py-6 text-center font-black uppercase text-xl hover:invert transition">Secure Entry</a>
+                        <a href="#access" class="block w-full bg-white text-black py-4 md:py-6 text-center font-black uppercase text-lg md:text-xl hover:invert transition">Secure Entry</a>
                     </div>
                 </div>
             </div>
@@ -195,7 +208,7 @@
                     <input type="tel" placeholder="CONTACT_NUMBER" class="bg-zinc-900 border border-white/10 p-6 mono text-xs uppercase outline-none focus:border-white transition w-full">
                 </div>
                 <input type="email" placeholder="IDENTITY_EMAIL" class="bg-zinc-900 border border-white/10 p-6 mono text-xs uppercase outline-none focus:border-white transition w-full">
-                <button class="w-full bg-white text-black font-black p-8 text-2xl uppercase tracking-tighter hover:bg-zinc-300 transition-all italic">Submit Application</button>
+                <button class="w-full bg-white text-black font-black p-6 md:p-8 text-xl md:text-2xl uppercase tracking-tighter hover:bg-zinc-300 transition-all italic">Submit Application</button>
             </form>
             <p class="mono text-[9px] opacity-30">NO CAMERAS. NO VIP. NO BULLSHIT. WELCOME TO THE UNDERGROUND.</p>
         </div>
@@ -218,6 +231,29 @@
             <p>DESIGN & DEV: UDAAN WORKS</p>
         </div>
     </footer>
+
+    <script>
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const closeMenuBtn = document.getElementById('close-menu');
+
+        function toggleMenu() {
+            mobileMenu.classList.toggle('opacity-0');
+            mobileMenu.classList.toggle('pointer-events-none');
+            mobileMenu.classList.toggle('opacity-100');
+            mobileMenu.classList.toggle('pointer-events-auto');
+        }
+
+        function closeMenu() {
+            mobileMenu.classList.add('opacity-0');
+            mobileMenu.classList.remove('opacity-100');
+            mobileMenu.classList.add('pointer-events-none');
+            mobileMenu.classList.remove('pointer-events-auto');
+        }
+
+        menuToggle.addEventListener('click', toggleMenu);
+        closeMenuBtn.addEventListener('click', closeMenu);
+    </script>
 
 </body>
 </html>
