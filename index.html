@@ -2,16 +2,26 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>DONBURS | AHMEDABAD INDUSTRIAL SYNDICATE</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
     <style>
         :root { --neon: #ffffff; --bg: #050505; }
-        body { background-color: var(--bg); color: #fff; font-family: 'Unbounded', sans-serif; cursor: crosshair; scroll-behavior: smooth; }
+        * { box-sizing: border-box; }
+        html { overflow-x: hidden; }
+        body { 
+            background-color: var(--bg); 
+            color: #fff; 
+            font-family: 'Unbounded', sans-serif; 
+            cursor: crosshair; 
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
         .mono { font-family: 'JetBrains Mono', monospace; }
         
-        /* Smooth Scanline effect */
+        /* Scanline effect */
         body::before {
             content: ""; position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
             background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), 
@@ -19,44 +29,122 @@
             z-index: 100; background-size: 100% 4px, 3px 100%; pointer-events: none;
         }
 
-        .glass { background: rgba(255, 255, 255, 0.03); backdrop-filter: blur(15px); border: 1px solid rgba(255, 255, 255, 0.1); }
+        .glass { 
+            background: rgba(255, 255, 255, 0.03); 
+            backdrop-filter: blur(15px); 
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.1); 
+        }
         .text-outline { -webkit-text-stroke: 1px rgba(255,255,255,0.2); color: transparent; transition: 0.4s; }
         .text-outline:hover { -webkit-text-stroke: 1px #fff; color: #fff; }
 
         @keyframes marquee { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
         .animate-marquee { animation: marquee 30s linear infinite; }
+
+        /* Mobile menu transition */
+        #mobile-menu {
+            transition: opacity 0.3s ease, transform 0.3s ease;
+            transform: translateY(-10px);
+        }
+        #mobile-menu.open {
+            opacity: 1 !important;
+            pointer-events: auto !important;
+            transform: translateY(0);
+        }
+
+        /* Touch-friendly tap targets */
+        a, button { min-height: 44px; display: inline-flex; align-items: center; }
+        nav a, nav button { min-height: 44px; }
+
+        /* Hero text responsive */
+        .hero-title {
+            font-size: clamp(3.5rem, 18vw, 14rem);
+            line-height: 0.85;
+            letter-spacing: -0.03em;
+        }
+
+        /* Section headings responsive */
+        .section-hero {
+            font-size: clamp(2.5rem, 10vw, 8rem);
+        }
+
+        /* Units heading */
+        .units-heading {
+            font-size: clamp(2.8rem, 10vw, 10rem);
+        }
+
+        /* Prevent overflow in partner section */
+        .partners-container {
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+        }
+        .partners-container::-webkit-scrollbar { display: none; }
+
+        /* Form inputs full width on mobile */
+        input, button[type="submit"] {
+            -webkit-appearance: none;
+            border-radius: 0;
+        }
+
+        /* Safe area padding for notched phones */
+        .safe-bottom { padding-bottom: max(1.5rem, env(safe-area-inset-bottom)); }
+        .safe-top { padding-top: max(1.5rem, env(safe-area-inset-top)); }
+
+        /* Marquee ticker */
+        .ticker-track {
+            display: flex;
+            white-space: nowrap;
+            animation: marquee 25s linear infinite;
+        }
+        .ticker-track span { padding: 0 3rem; }
+
+        /* Unit card image overlay */
+        .unit-img-overlay {
+            background: linear-gradient(to top, rgba(0,0,0,0.85) 0%, transparent 60%);
+        }
+
+        /* Smooth scroll anchors with offset for fixed nav */
+        section[id] { scroll-margin-top: 80px; }
     </style>
 </head>
 <body class="selection:bg-white selection:text-black antialiased">
 
     <!-- NAVIGATION -->
-    <nav class="fixed top-0 w-full z-50 p-6 flex justify-between items-center glass">
-        <div class="flex items-center gap-4">
-            <span class="font-black text-2xl tracking-tighter italic">DONBURS</span>
-            <span class="hidden md:block mono text-[9px] border border-white/20 px-2 py-1 opacity-50 uppercase tracking-widest">AHD_UNDERGROUND_V2.0</span>
-        </div>
-        <div class="hidden lg:flex gap-12 mono text-[11px] uppercase tracking-[0.3em] font-bold" id="desktop-menu">
-            <a href="#mission" class="hover:text-zinc-500 transition underline-offset-4 hover:underline">Mission</a>
-            <a href="#units" class="hover:text-zinc-500 transition underline-offset-4 hover:underline">Units</a>
-            <a href="#uniform" class="hover:text-zinc-500 transition underline-offset-4 hover:underline">Uniform</a>
-            <a href="#partners" class="hover:text-zinc-500 transition underline-offset-4 hover:underline">Network</a>
-        </div>
-        <div class="lg:hidden flex items-center gap-4">
-            <button id="menu-toggle" class="mono text-[11px] uppercase tracking-[0.3em] font-bold hover:text-zinc-500 transition">Menu</button>
-            <a href="#access" class="bg-white text-black px-4 py-2 text-[10px] font-black uppercase hover:bg-zinc-300 transition">Get Code</a>
-        </div>
-        <div class="hidden lg:flex gap-4">
-            <a href="#access" class="bg-white text-black px-8 py-3 text-[11px] font-black uppercase hover:bg-zinc-300 transition">Get Code</a>
+    <nav class="fixed top-0 w-full z-50 glass" style="padding: max(1rem, env(safe-area-inset-top)) 1.25rem 1rem;">
+        <div class="flex justify-between items-center max-w-7xl mx-auto">
+            <div class="flex items-center gap-3">
+                <span class="font-black text-xl tracking-tighter italic">DONBURS</span>
+                <span class="hidden sm:block mono border border-white/20 px-2 py-1 opacity-50 uppercase tracking-widest leading-none" style="font-size: 8px;">AHD_UNDERGROUND_V2.0</span>
+            </div>
+
+            <!-- Desktop links -->
+            <div class="hidden lg:flex gap-10 mono uppercase tracking-widest font-bold items-center" style="font-size: 11px;">
+                <a href="#mission" class="hover:text-zinc-400 transition">Mission</a>
+                <a href="#units" class="hover:text-zinc-400 transition">Units</a>
+                <a href="#uniform" class="hover:text-zinc-400 transition">Uniform</a>
+                <a href="#partners" class="hover:text-zinc-400 transition">Network</a>
+            </div>
+
+            <div class="flex items-center gap-3">
+                <a href="#access" class="bg-white text-black font-black uppercase hover:bg-zinc-300 transition hidden sm:flex" style="font-size: 10px; padding: 10px 20px; letter-spacing: 0.05em;">Get Code</a>
+                <!-- Hamburger button -->
+                <button id="menu-toggle" class="lg:hidden flex flex-col justify-center items-center gap-[5px] w-10 h-10 relative z-50" aria-label="Toggle menu">
+                    <span class="hamburger-line block w-6 h-[2px] bg-white transition-all duration-300 origin-center"></span>
+                    <span class="hamburger-line block w-6 h-[2px] bg-white transition-all duration-300 origin-center"></span>
+                    <span class="hamburger-line block w-6 h-[2px] bg-white transition-all duration-300 origin-center"></span>
+                </button>
+            </div>
         </div>
     </nav>
 
     <!-- MOBILE MENU -->
-    <div id="mobile-menu" class="fixed top-0 left-0 w-full h-screen bg-black/95 backdrop-blur-lg z-40 flex flex-col justify-center items-center gap-8 lg:hidden opacity-0 pointer-events-none transition-all duration-300">
-        <a href="#mission" class="mono text-xl uppercase tracking-[0.3em] font-bold hover:text-zinc-500 transition" onclick="closeMenu()">Mission</a>
-        <a href="#units" class="mono text-xl uppercase tracking-[0.3em] font-bold hover:text-zinc-500 transition" onclick="closeMenu()">Units</a>
-        <a href="#uniform" class="mono text-xl uppercase tracking-[0.3em] font-bold hover:text-zinc-500 transition" onclick="closeMenu()">Uniform</a>
-        <a href="#partners" class="mono text-xl uppercase tracking-[0.3em] font-bold hover:text-zinc-500 transition" onclick="closeMenu()">Network</a>
-        <button id="close-menu" class="absolute top-6 right-6 mono text-[11px] uppercase tracking-[0.3em] font-bold hover:text-zinc-500 transition">Close</button>
+    <div id="mobile-menu" class="fixed inset-0 z-40 lg:hidden opacity-0 pointer-events-none flex flex-col justify-center items-center gap-8" style="background: rgba(5,5,5,0.97); backdrop-filter: blur(20px);">
+        <a href="#mission" class="mono text-2xl uppercase tracking-widest font-bold hover:text-zinc-400 transition justify-center" onclick="closeMenu()">Mission</a>
+        <a href="#units" class="mono text-2xl uppercase tracking-widest font-bold hover:text-zinc-400 transition justify-center" onclick="closeMenu()">Units</a>
+        <a href="#uniform" class="mono text-2xl uppercase tracking-widest font-bold hover:text-zinc-400 transition justify-center" onclick="closeMenu()">Uniform</a>
+        <a href="#partners" class="mono text-2xl uppercase tracking-widest font-bold hover:text-zinc-400 transition justify-center" onclick="closeMenu()">Network</a>
+        <a href="#access" class="mt-4 bg-white text-black font-black uppercase px-10 py-4 text-base hover:bg-zinc-300 transition justify-center" onclick="closeMenu()">Get Code</a>
     </div>
 
     <!-- HERO -->
@@ -65,61 +153,73 @@
             <video autoplay muted loop playsinline class="w-full h-full object-cover grayscale brightness-50 contrast-125">
                 <source src="https://assets.mixkit.co/videos/preview/mixkit-silhouette-of-a-dj-in-a-dark-club-1281-large.mp4" type="video/mp4">
             </video>
+            <!-- Fallback gradient -->
+            <div class="absolute inset-0 bg-gradient-to-b from-zinc-950 via-zinc-900 to-zinc-950 opacity-70"></div>
         </div>
-        <div class="relative z-10 space-y-6">
-            <h1 class="text-[12vw] font-black leading-[0.8] tracking-tighter uppercase italic">Pure<br><span class="text-outline">Chaos</span></h1>
-            <p class="mono text-xs md:text-sm tracking-[0.5em] opacity-60">AHMEDABAD INDUSTRIAL ARCHITECTURE</p>
+        <div class="relative z-10 space-y-4 sm:space-y-6 px-4">
+            <h1 class="hero-title font-black uppercase italic">Pure<br><span class="text-outline">Chaos</span></h1>
+            <p class="mono uppercase tracking-widest opacity-60" style="font-size: clamp(9px, 2.5vw, 13px); letter-spacing: 0.4em;">AHMEDABAD INDUSTRIAL ARCHITECTURE</p>
         </div>
-        <div class="absolute bottom-10 mono text-[10px] opacity-40 animate-pulse uppercase tracking-widest">
+        <div class="absolute bottom-8 mono opacity-40 uppercase tracking-widest animate-pulse" style="font-size: 10px; padding-bottom: env(safe-area-inset-bottom);">
             Scan for Entry Protocol [▼]
         </div>
     </section>
 
+    <!-- TICKER -->
+    <div class="py-3 border-y border-white/10 overflow-hidden bg-zinc-950">
+        <div class="ticker-track mono uppercase font-bold opacity-30" style="font-size: 10px; letter-spacing: 0.3em;">
+            <span>NO CAMERAS ✦</span><span>NO VIP ✦</span><span>NO BULLSHIT ✦</span><span>AHMEDABAD UNDERGROUND ✦</span><span>DONBURS SYNDICATE ✦</span><span>UNIT 02 INCOMING ✦</span>
+            <span>NO CAMERAS ✦</span><span>NO VIP ✦</span><span>NO BULLSHIT ✦</span><span>AHMEDABAD UNDERGROUND ✦</span><span>DONBURS SYNDICATE ✦</span><span>UNIT 02 INCOMING ✦</span>
+        </div>
+    </div>
+
     <!-- MISSION PROTOCOL -->
-    <section id="mission" class="py-40 px-6 border-b border-white/10">
-        <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-24 items-center">
-            <div>
-                <h2 class="text-xs mono mb-10 tracking-[0.5em] text-zinc-500 font-bold">// THE MISSION</h2>
-                <h3 class="text-5xl md:text-7xl font-black uppercase leading-none mb-8">Not a party.<br>An engineering.</h3>
-                <p class="mono text-sm leading-relaxed text-zinc-400 mb-8">
-                    In an era of over-saturation and digital noise, DONBURS seeks to restore the sanctity of the underground. We don't book artists based on followers; we book based on frequency. 
-                </p>
-                <div class="grid grid-cols-1 gap-6">
-                    <div class="p-6 border-l-2 border-white/20 bg-zinc-950/50">
-                        <p class="text-white font-bold mb-1 uppercase text-sm">Strict Anonymity</p>
-                        <p class="mono text-[10px] opacity-50 leading-relaxed uppercase">We enforce a total camera ban. Your experience belongs to you, not your followers. Tape is applied to all lenses upon entry.</p>
-                    </div>
-                    <div class="p-6 border-l-2 border-white/20 bg-zinc-950/50">
-                        <p class="text-white font-bold mb-1 uppercase text-sm">Industrial Spaces</p>
-                        <p class="mono text-[10px] opacity-50 leading-relaxed uppercase">We occupy the shells of the city. Factories, studios, and warehouses. Each location is chosen for its specific acoustic brutality.</p>
+    <section id="mission" class="py-20 sm:py-32 lg:py-40 px-5 sm:px-8 border-b border-white/10">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-24 items-center">
+                <div>
+                    <h2 class="mono mb-6 sm:mb-10 uppercase tracking-widest text-zinc-500 font-bold" style="font-size: 10px; letter-spacing: 0.5em;">// THE MISSION</h2>
+                    <h3 class="font-black uppercase leading-none mb-6 sm:mb-8" style="font-size: clamp(2.2rem, 8vw, 4.5rem);">Not a party.<br>An engineering.</h3>
+                    <p class="mono text-zinc-400 mb-8 leading-relaxed" style="font-size: clamp(11px, 3vw, 14px);">
+                        In an era of over-saturation and digital noise, DONBURS seeks to restore the sanctity of the underground. We don't book artists based on followers; we book based on frequency.
+                    </p>
+                    <div class="grid gap-4">
+                        <div class="p-5 sm:p-6 border-l-2 border-white/20 bg-zinc-950/50">
+                            <p class="text-white font-bold mb-2 uppercase text-sm">Strict Anonymity</p>
+                            <p class="mono opacity-50 leading-relaxed uppercase" style="font-size: 10px;">We enforce a total camera ban. Your experience belongs to you, not your followers. Tape is applied to all lenses upon entry.</p>
+                        </div>
+                        <div class="p-5 sm:p-6 border-l-2 border-white/20 bg-zinc-950/50">
+                            <p class="text-white font-bold mb-2 uppercase text-sm">Industrial Spaces</p>
+                            <p class="mono opacity-50 leading-relaxed uppercase" style="font-size: 10px;">We occupy the shells of the city. Factories, studios, and warehouses. Each location is chosen for its specific acoustic brutality.</p>
+                        </div>
                     </div>
                 </div>
-            </div>
-            <div class="relative">
-                <div class="aspect-[4/5] bg-zinc-900 border border-white/10 grayscale overflow-hidden">
-                    <img src="https://images.unsplash.com/photo-1542128962-9d50ad7bf714?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover opacity-60">
-                </div>
-                <div class="absolute -bottom-10 -right-10 md:-bottom-10 md:-right-10 w-48 md:w-64 p-4 md:p-8 glass">
-                    <p class="mono text-[10px] uppercase leading-relaxed">"A room that reacts to you. A sound that you can touch. This is the Sensory Room."</p>
+                <div class="relative mt-4 lg:mt-0">
+                    <div class="aspect-[4/5] bg-zinc-900 border border-white/10 grayscale overflow-hidden max-w-sm mx-auto lg:max-w-none">
+                        <img src="https://images.unsplash.com/photo-1542128962-9d50ad7bf714?q=80&w=2070&auto=format&fit=crop" class="w-full h-full object-cover opacity-60" loading="lazy" alt="Industrial event space">
+                    </div>
+                    <div class="absolute -bottom-6 right-4 sm:-bottom-8 sm:-right-4 lg:-bottom-10 lg:-right-8 w-44 sm:w-56 lg:w-64 p-4 sm:p-6 glass">
+                        <p class="mono opacity-80 leading-relaxed" style="font-size: 9px; text-transform: uppercase;">"A room that reacts to you. A sound that you can touch. This is the Sensory Room."</p>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- UNITS (DETAILED) -->
-    <section id="units" class="py-40 px-6 bg-white text-black overflow-hidden">
+    <!-- UNITS -->
+    <section id="units" class="py-20 sm:py-32 lg:py-40 px-5 sm:px-8 bg-white text-black overflow-hidden">
         <div class="max-w-7xl mx-auto">
-            <h2 class="text-[10vw] font-black uppercase italic tracking-tighter mb-20 leading-none">The Disruptions.</h2>
+            <h2 class="units-heading font-black uppercase italic tracking-tighter mb-10 sm:mb-16 lg:mb-20 leading-none">The Disruptions.</h2>
             
-            <div class="grid md:grid-cols-2 gap-2">
+            <div class="grid sm:grid-cols-2 gap-3">
                 <!-- UNIT 01 -->
-                <div class="border-4 border-black p-6 md:p-12 flex flex-col justify-between aspect-square md:aspect-auto min-h-[400px] md:h-[600px] relative group overflow-hidden">
+                <div class="border-4 border-black p-6 sm:p-8 lg:p-12 flex flex-col justify-between min-h-[360px] sm:h-[500px] lg:h-[600px] relative group overflow-hidden">
                     <div>
-                        <span class="mono font-bold border-2 border-black px-4 py-1 text-xs">UNIT 01 / ARCHIVE</span>
-                        <h4 class="text-4xl md:text-7xl font-black mt-4 md:mt-8">DEBUT.</h4>
-                        <p class="mt-4 md:mt-6 font-bold text-lg md:text-xl leading-tight">THE INAUGURAL PULSE IN THE HEART OF THE INDUSTRIAL DISTRICT. SOLD OUT IN 48 HOURS.</p>
+                        <span class="mono font-bold border-2 border-black px-3 py-1 inline-flex items-center" style="font-size: 10px;">UNIT 01 / ARCHIVE</span>
+                        <h4 class="font-black mt-5 sm:mt-8 leading-none" style="font-size: clamp(2.5rem, 8vw, 5rem);">DEBUT.</h4>
+                        <p class="mt-4 font-bold leading-tight" style="font-size: clamp(0.85rem, 3vw, 1.2rem);">THE INAUGURAL PULSE IN THE HEART OF THE INDUSTRIAL DISTRICT. SOLD OUT IN 48 HOURS.</p>
                     </div>
-                    <div class="mono text-xs opacity-50 group-hover:opacity-100 transition-opacity uppercase font-bold">
+                    <div class="mono opacity-50 group-hover:opacity-100 transition-opacity uppercase font-bold mt-6" style="font-size: 10px;">
                         DJs: [REDACTED] / THE ARCHITECT / VOID_SYSTEM<br>
                         VENUE: SNAPPER FILM CITY<br>
                         STATUS: COMPLETED
@@ -127,19 +227,19 @@
                 </div>
 
                 <!-- UNIT 02 -->
-                <div class="bg-black text-white p-6 md:p-12 flex flex-col justify-between min-h-[400px] md:h-[600px] relative">
+                <div class="bg-black text-white p-6 sm:p-8 lg:p-12 flex flex-col justify-between min-h-[360px] sm:h-[500px] lg:h-[600px] relative">
                     <div>
-                        <span class="mono font-bold border-2 border-white px-4 py-1 text-xs text-white">UNIT 02 / LIVE</span>
-                        <h4 class="text-4xl md:text-7xl font-black mt-4 md:mt-8 italic text-outline hover:text-white transition-all">PULSE.</h4>
-                        <p class="mt-4 md:mt-6 font-medium text-lg md:text-xl opacity-80 leading-tight uppercase">Coordinates: Ahmedabad Warehouse District. Date: [TO BE ANNOUNCED]. Access codes are mandatory for entry.</p>
+                        <span class="mono font-bold border-2 border-white px-3 py-1 text-white inline-flex items-center" style="font-size: 10px;">UNIT 02 / LIVE</span>
+                        <h4 class="font-black mt-5 sm:mt-8 italic text-outline hover:text-white transition-all leading-none" style="font-size: clamp(2.5rem, 8vw, 5rem);">PULSE.</h4>
+                        <p class="mt-4 font-medium opacity-80 leading-tight uppercase" style="font-size: clamp(0.85rem, 3vw, 1.15rem);">Coordinates: Ahmedabad Warehouse District. Date: [TBA]. Access codes mandatory.</p>
                     </div>
-                    <div class="space-y-4 md:space-y-6">
-                        <div class="mono text-[10px] space-y-1">
+                    <div class="space-y-4 mt-6">
+                        <div class="mono space-y-1" style="font-size: 10px;">
                             <div class="flex justify-between"><span>CAPACITY</span><span>600 UNITS</span></div>
-                            <div class="w-full h-1 bg-zinc-800"><div class="h-full bg-white w-3/4"></div></div>
+                            <div class="w-full h-1 bg-zinc-800"><div class="h-full bg-white" style="width: 75%;"></div></div>
                             <div class="text-right">75% SECURED</div>
                         </div>
-                        <a href="#access" class="block w-full bg-white text-black py-4 md:py-6 text-center font-black uppercase text-lg md:text-xl hover:invert transition">Secure Entry</a>
+                        <a href="#access" class="flex w-full bg-white text-black py-4 sm:py-5 lg:py-6 justify-center font-black uppercase text-lg sm:text-xl hover:invert transition">Secure Entry</a>
                     </div>
                 </div>
             </div>
@@ -147,113 +247,182 @@
     </section>
 
     <!-- THE UNIFORM (MERCH) -->
-    <section id="uniform" class="py-40 px-6">
-        <div class="max-w-7xl mx-auto text-center mb-24">
-            <h2 class="text-5xl md:text-8xl font-black uppercase mb-4 tracking-tighter">Uniform 01</h2>
-            <p class="mono text-zinc-500 uppercase tracking-widest text-sm">Industrial Streetwear Collaboration with THRIFTOVERT</p>
+    <section id="uniform" class="py-20 sm:py-32 lg:py-40 px-5 sm:px-8">
+        <div class="max-w-7xl mx-auto text-center mb-12 sm:mb-20">
+            <h2 class="font-black uppercase tracking-tighter leading-none mb-3" style="font-size: clamp(2.5rem, 10vw, 6rem);">Uniform 01</h2>
+            <p class="mono text-zinc-500 uppercase tracking-widest" style="font-size: 11px;">Industrial Streetwear Collaboration with THRIFTOVERT</p>
         </div>
-        <div class="max-w-5xl mx-auto grid md:grid-cols-3 gap-8">
-            <div class="space-y-6">
-                <div class="aspect-[3/4] bg-zinc-900 border border-white/5 flex items-center justify-center grayscale">
-                    <p class="mono text-[10px] opacity-20">[ IMAGE_COMING_SOON ]</p>
+        <!-- Mobile: horizontal scroll; Tablet+: grid -->
+        <div class="max-w-5xl mx-auto">
+            <!-- Mobile scroll -->
+            <div class="flex gap-5 overflow-x-auto pb-4 sm:hidden" style="-webkit-overflow-scrolling: touch; scrollbar-width: none;">
+                <div class="flex-shrink-0 w-64 space-y-4">
+                    <div class="bg-zinc-900 border border-white/5 flex items-center justify-center grayscale" style="aspect-ratio: 3/4;">
+                        <p class="mono opacity-20" style="font-size: 9px;">[ IMAGE_COMING_SOON ]</p>
+                    </div>
+                    <div class="flex justify-between items-start">
+                        <div class="mono font-bold" style="font-size: 11px;">SYNDICATE_TEE_01</div>
+                        <div class="mono opacity-50" style="font-size: 11px;">SOLD OUT</div>
+                    </div>
                 </div>
-                <div class="flex justify-between items-start">
-                    <div class="mono font-bold">SYNDICATE_TEE_01</div>
-                    <div class="mono opacity-50">SOLD OUT</div>
+                <div class="flex-shrink-0 w-64 space-y-4">
+                    <div class="bg-zinc-900 border border-white/5 flex items-center justify-center grayscale" style="aspect-ratio: 3/4;">
+                        <p class="mono opacity-20" style="font-size: 9px;">[ IMAGE_COMING_SOON ]</p>
+                    </div>
+                    <div class="flex justify-between items-start">
+                        <div class="mono font-bold" style="font-size: 11px;">OVERSIZED_HOODIE_VOID</div>
+                        <div class="mono text-white opacity-50" style="font-size: 11px;">[ARCHIVED]</div>
+                    </div>
+                </div>
+                <div class="flex-shrink-0 w-64 space-y-4">
+                    <div class="bg-zinc-900 border border-white/5 flex items-center justify-center grayscale" style="aspect-ratio: 3/4;">
+                        <p class="mono opacity-20" style="font-size: 9px;">[ IMAGE_COMING_SOON ]</p>
+                    </div>
+                    <div class="flex justify-between items-start">
+                        <div class="mono font-bold" style="font-size: 11px;">NYLON_CARGO_PANTS</div>
+                        <div class="mono opacity-50" style="font-size: 11px;">SOLD OUT</div>
+                    </div>
                 </div>
             </div>
-            <div class="space-y-6 md:-translate-y-12">
-                <div class="aspect-[3/4] bg-zinc-900 border border-white/5 flex items-center justify-center grayscale">
-                    <p class="mono text-[10px] opacity-20">[ IMAGE_COMING_SOON ]</p>
+            <!-- Tablet/Desktop grid -->
+            <div class="hidden sm:grid md:grid-cols-3 gap-8">
+                <div class="space-y-5">
+                    <div class="bg-zinc-900 border border-white/5 flex items-center justify-center grayscale" style="aspect-ratio: 3/4;">
+                        <p class="mono opacity-20" style="font-size: 9px;">[ IMAGE_COMING_SOON ]</p>
+                    </div>
+                    <div class="flex justify-between items-start">
+                        <div class="mono font-bold text-sm">SYNDICATE_TEE_01</div>
+                        <div class="mono opacity-50 text-sm">SOLD OUT</div>
+                    </div>
                 </div>
-                <div class="flex justify-between items-start">
-                    <div class="mono font-bold">OVERSIZED_HOODIE_VOID</div>
-                    <div class="mono opacity-50 text-white">[ARCHIVED]</div>
+                <div class="space-y-5 md:-translate-y-12">
+                    <div class="bg-zinc-900 border border-white/5 flex items-center justify-center grayscale" style="aspect-ratio: 3/4;">
+                        <p class="mono opacity-20" style="font-size: 9px;">[ IMAGE_COMING_SOON ]</p>
+                    </div>
+                    <div class="flex justify-between items-start">
+                        <div class="mono font-bold text-sm">OVERSIZED_HOODIE_VOID</div>
+                        <div class="mono text-white opacity-50 text-sm">[ARCHIVED]</div>
+                    </div>
                 </div>
-            </div>
-            <div class="space-y-6">
-                <div class="aspect-[3/4] bg-zinc-900 border border-white/5 flex items-center justify-center grayscale">
-                    <p class="mono text-[10px] opacity-20">[ IMAGE_COMING_SOON ]</p>
-                </div>
-                <div class="flex justify-between items-start">
-                    <div class="mono font-bold">NYLON_CARGO_PANTS</div>
-                    <div class="mono opacity-50">SOLD OUT</div>
+                <div class="space-y-5">
+                    <div class="bg-zinc-900 border border-white/5 flex items-center justify-center grayscale" style="aspect-ratio: 3/4;">
+                        <p class="mono opacity-20" style="font-size: 9px;">[ IMAGE_COMING_SOON ]</p>
+                    </div>
+                    <div class="flex justify-between items-start">
+                        <div class="mono font-bold text-sm">NYLON_CARGO_PANTS</div>
+                        <div class="mono opacity-50 text-sm">SOLD OUT</div>
+                    </div>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- NETWORK / PARTNERS -->
-    <section id="partners" class="py-32 px-6 border-y border-white/5 bg-zinc-950">
-        <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-16 opacity-30 contrast-125 grayscale">
-            <div class="text-center md:text-left space-y-2">
-                <p class="mono text-[9px] mb-4 uppercase tracking-[0.5em]">Network Infrastructure</p>
-                <div class="text-3xl font-black uppercase italic tracking-tighter">Snapper Film City</div>
+    <section id="partners" class="py-20 sm:py-32 px-5 sm:px-8 border-y border-white/5 bg-zinc-950">
+        <div class="max-w-7xl mx-auto">
+            <p class="mono mb-8 sm:mb-12 uppercase tracking-widest opacity-30 text-center sm:text-left" style="font-size: 9px; letter-spacing: 0.5em;">Network Infrastructure</p>
+            <!-- Scrollable on mobile -->
+            <div class="flex gap-8 sm:gap-12 lg:gap-0 overflow-x-auto pb-2 sm:pb-0 lg:justify-between items-center opacity-30 contrast-125 grayscale" style="-webkit-overflow-scrolling: touch; scrollbar-width: none;">
+                <div class="flex-shrink-0 text-2xl sm:text-3xl font-black uppercase italic tracking-tighter">Snapper Film City</div>
+                <div class="flex-shrink-0 text-2xl sm:text-3xl font-black uppercase italic tracking-tighter">Thriftovert</div>
+                <div class="flex-shrink-0 text-2xl sm:text-3xl font-black uppercase italic tracking-tighter">SGVP Medical</div>
+                <div class="flex-shrink-0 text-2xl sm:text-3xl font-black uppercase italic tracking-tighter">Udaan Works</div>
             </div>
-            <div class="text-3xl font-black uppercase italic tracking-tighter">Thriftovert</div>
-            <div class="text-3xl font-black uppercase italic tracking-tighter">SGVP Medical</div>
-            <div class="text-3xl font-black uppercase italic tracking-tighter">Udaan Works</div>
         </div>
     </section>
 
     <!-- FINAL CTA / FORM -->
-    <section id="access" class="py-40 px-6 text-center">
-        <div class="max-w-3xl mx-auto space-y-12">
-            <h2 class="text-5xl md:text-8xl font-black uppercase leading-none">Apply for<br>Radar.</h2>
-            <p class="mono text-sm opacity-50 uppercase tracking-widest">Successful applicants will receive a private SMS with UNIT 02 coordinates and access codes.</p>
+    <section id="access" class="py-20 sm:py-32 lg:py-40 px-5 sm:px-8 text-center">
+        <div class="max-w-3xl mx-auto space-y-8 sm:space-y-12">
+            <h2 class="font-black uppercase leading-none" style="font-size: clamp(2.8rem, 12vw, 6rem);">Apply for<br>Radar.</h2>
+            <p class="mono opacity-50 uppercase tracking-widest" style="font-size: clamp(10px, 3vw, 13px);">Successful applicants will receive a private SMS with UNIT 02 coordinates and access codes.</p>
             
-            <form class="space-y-4">
-                <div class="grid md:grid-cols-2 gap-4">
-                    <input type="text" placeholder="FULL_NAME" class="bg-zinc-900 border border-white/10 p-6 mono text-xs uppercase outline-none focus:border-white transition w-full">
-                    <input type="tel" placeholder="CONTACT_NUMBER" class="bg-zinc-900 border border-white/10 p-6 mono text-xs uppercase outline-none focus:border-white transition w-full">
+            <div class="space-y-3 sm:space-y-4 text-left">
+                <div class="grid sm:grid-cols-2 gap-3 sm:gap-4">
+                    <input type="text" placeholder="FULL_NAME" autocomplete="name" class="bg-zinc-900 border border-white/10 p-4 sm:p-6 mono uppercase outline-none focus:border-white transition w-full block" style="font-size: 11px; min-height: 56px;">
+                    <input type="tel" placeholder="CONTACT_NUMBER" autocomplete="tel" class="bg-zinc-900 border border-white/10 p-4 sm:p-6 mono uppercase outline-none focus:border-white transition w-full block" style="font-size: 11px; min-height: 56px;">
                 </div>
-                <input type="email" placeholder="IDENTITY_EMAIL" class="bg-zinc-900 border border-white/10 p-6 mono text-xs uppercase outline-none focus:border-white transition w-full">
-                <button class="w-full bg-white text-black font-black p-6 md:p-8 text-xl md:text-2xl uppercase tracking-tighter hover:bg-zinc-300 transition-all italic">Submit Application</button>
-            </form>
-            <p class="mono text-[9px] opacity-30">NO CAMERAS. NO VIP. NO BULLSHIT. WELCOME TO THE UNDERGROUND.</p>
+                <input type="email" placeholder="IDENTITY_EMAIL" autocomplete="email" class="bg-zinc-900 border border-white/10 p-4 sm:p-6 mono uppercase outline-none focus:border-white transition w-full block" style="font-size: 11px; min-height: 56px;">
+                <button type="button" class="w-full bg-white text-black font-black uppercase text-xl sm:text-2xl italic hover:bg-zinc-300 transition-all flex justify-center items-center" style="padding: 1.2rem 1rem; min-height: 64px; letter-spacing: -0.02em;">Submit Application</button>
+            </div>
+            <p class="mono opacity-30 uppercase" style="font-size: 9px;">NO CAMERAS. NO VIP. NO BULLSHIT. WELCOME TO THE UNDERGROUND.</p>
         </div>
     </section>
 
     <!-- FOOTER -->
-    <footer class="p-12 border-t border-white/5 grid md:grid-cols-3 gap-12 text-center md:text-left">
-        <div>
-            <div class="font-black text-3xl italic tracking-tighter mb-4">DONBURS</div>
-            <p class="mono text-[10px] opacity-40 leading-relaxed uppercase">The definitive warehouse experience syndicate based in Ahmedabad. Curated chaos since 2024.</p>
-        </div>
-        <div class="flex flex-col gap-4 mono text-[11px] font-bold uppercase tracking-widest">
-            <a href="https://www.instagram.com/donburs/" class="hover:text-zinc-500">Instagram</a>
-            <a href="#" class="hover:text-zinc-500">WhatsApp Community</a>
-            <a href="#" class="hover:text-zinc-500">Soundcloud Mixes</a>
-        </div>
-        <div class="mono text-[10px] opacity-30 space-y-2 uppercase">
-            <p>© 2026 DONBURS INTELLECTUAL PROPERTY</p>
-            <p>AHMEDABAD / GUJARAT / INDIA</p>
-            <p>DESIGN & DEV: UDAAN WORKS</p>
+    <footer class="px-5 sm:px-8 pt-10 pb-6 border-t border-white/5" style="padding-bottom: max(1.5rem, env(safe-area-inset-bottom));">
+        <div class="max-w-7xl mx-auto grid sm:grid-cols-3 gap-8 sm:gap-12 text-center sm:text-left">
+            <div>
+                <div class="font-black text-2xl sm:text-3xl italic tracking-tighter mb-4">DONBURS</div>
+                <p class="mono opacity-40 leading-relaxed uppercase" style="font-size: 10px;">The definitive warehouse experience syndicate based in Ahmedabad. Curated chaos since 2024.</p>
+            </div>
+            <div class="flex flex-row sm:flex-col justify-center sm:justify-start gap-6 sm:gap-4 mono font-bold uppercase tracking-widest flex-wrap" style="font-size: 11px;">
+                <a href="https://www.instagram.com/donburs/" class="hover:text-zinc-500 transition min-h-0">Instagram</a>
+                <a href="#" class="hover:text-zinc-500 transition min-h-0">WhatsApp</a>
+                <a href="#" class="hover:text-zinc-500 transition min-h-0">Soundcloud</a>
+            </div>
+            <div class="mono opacity-30 space-y-2 uppercase" style="font-size: 10px;">
+                <p>© 2026 DONBURS INTELLECTUAL PROPERTY</p>
+                <p>AHMEDABAD / GUJARAT / INDIA</p>
+                <p>DESIGN & DEV: UDAAN WORKS</p>
+            </div>
         </div>
     </footer>
 
     <script>
         const menuToggle = document.getElementById('menu-toggle');
         const mobileMenu = document.getElementById('mobile-menu');
-        const closeMenuBtn = document.getElementById('close-menu');
+        const lines = menuToggle.querySelectorAll('.hamburger-line');
+        let isOpen = false;
 
-        function toggleMenu() {
-            mobileMenu.classList.toggle('opacity-0');
-            mobileMenu.classList.toggle('pointer-events-none');
-            mobileMenu.classList.toggle('opacity-100');
-            mobileMenu.classList.toggle('pointer-events-auto');
+        function openMenu() {
+            isOpen = true;
+            mobileMenu.classList.add('open');
+            mobileMenu.style.opacity = '1';
+            mobileMenu.style.pointerEvents = 'auto';
+            // Animate hamburger to X
+            lines[0].style.transform = 'translateY(7px) rotate(45deg)';
+            lines[1].style.opacity = '0';
+            lines[2].style.transform = 'translateY(-7px) rotate(-45deg)';
+            document.body.style.overflow = 'hidden';
         }
 
         function closeMenu() {
-            mobileMenu.classList.add('opacity-0');
-            mobileMenu.classList.remove('opacity-100');
-            mobileMenu.classList.add('pointer-events-none');
-            mobileMenu.classList.remove('pointer-events-auto');
+            isOpen = false;
+            mobileMenu.classList.remove('open');
+            mobileMenu.style.opacity = '0';
+            mobileMenu.style.pointerEvents = 'none';
+            // Restore hamburger
+            lines[0].style.transform = '';
+            lines[1].style.opacity = '1';
+            lines[2].style.transform = '';
+            document.body.style.overflow = '';
         }
 
-        menuToggle.addEventListener('click', toggleMenu);
-        closeMenuBtn.addEventListener('click', closeMenu);
-    </script>
+        menuToggle.addEventListener('click', () => isOpen ? closeMenu() : openMenu());
 
+        // Close menu on outside click
+        mobileMenu.addEventListener('click', (e) => {
+            if (e.target === mobileMenu) closeMenu();
+        });
+
+        // Close on escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && isOpen) closeMenu();
+        });
+
+        // Smooth nav link scroll with offset
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    e.preventDefault();
+                    const offset = 80;
+                    const top = target.getBoundingClientRect().top + window.scrollY - offset;
+                    window.scrollTo({ top, behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
 </body>
 </html>
